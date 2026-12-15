@@ -102,11 +102,14 @@ def inject_styles() -> None:
             background: rgba(255, 255, 255, 0.05);
         }
         [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-            background: #ffffff;
-            color: #111317;
+            background: #ffffff !important;
+            color: #111317 !important;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
         }
-        [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p {
+        [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) *,
+        [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p,
+        [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) span,
+        [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) div {
             color: #111317 !important;
             font-weight: 700 !important;
         }
@@ -577,6 +580,16 @@ def style_plotly(fig: go.Figure, height: int = 330) -> go.Figure:
     return fig
 
 
+def toggle_active_page() -> None:
+    """Switch between Business Overview and Market Basket Insights via button callback."""
+    current = st.session_state.get("active_page", "1. Business Overview")
+    st.session_state["active_page"] = (
+        "2. Market Basket Insights"
+        if str(current).startswith("1.")
+        else "1. Business Overview"
+    )
+
+
 def render_hero_and_ring(tx_filtered: pd.DataFrame, current_page: str) -> None:
     """Render the top bento row: Hero card + percentage-only Multi-Item ring card."""
     total_sales = float(tx_filtered["TotalAmount"].sum())
@@ -645,13 +658,12 @@ def render_hero_and_ring(tx_filtered: pd.DataFrame, current_page: str) -> None:
             unsafe_allow_html=True,
         )
         btn_label = "Lihat Analisis Market Basket →" if current_page == "overview" else "← Kembali ke Business Overview"
-        if st.button(btn_label, use_container_width=True, key="hero_switch_btn"):
-            st.session_state["active_page"] = (
-                "1. Business Overview"
-                if current_page != "overview"
-                else "2. Market Basket Insights"
-            )
-            st.rerun()
+        st.button(
+            btn_label,
+            use_container_width=True,
+            key="hero_switch_btn",
+            on_click=toggle_active_page,
+        )
 
 
 def render_overview_page(
