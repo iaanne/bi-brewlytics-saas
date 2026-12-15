@@ -1,0 +1,16 @@
+﻿Check,Value
+Transactions rows,53820.0
+Transactions columns,11.0
+Products rows,96.0
+Products columns,6.0
+Receipt duplicates,0.0
+Full-row duplicates,0.0
+Empty cells transactions,0.0
+Empty cells products,0.0
+Invalid dates,0.0
+Invalid times,0.0
+Item-count mismatches,0.0
+Unmatched item labels,0.0
+Duplicate source ProductId,0.0
+Minimum support used,0.0001
+Minimum pair receipts used,5.0
