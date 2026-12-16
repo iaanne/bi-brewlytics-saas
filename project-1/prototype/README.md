@@ -1,38 +1,37 @@
 ﻿# Brewlytics Prototype
 
-Prototype Streamlit untuk menunjukkan bagaimana data kasir dapat diubah menjadi ringkasan penjualan, performa menu, pola menu yang dibeli bersama, dan rancangan evaluasi promo.
+Prototype SaaS untuk konsep Proyek 1. Aplikasi memakai React dan Vite untuk antarmuka, serta Node.js dan Express untuk API. Aplikasi membaca data transaksi Proyek 2 dan tidak memakai data sintetis.
 
-## Menjalankan prototype
+## Menjalankan aplikasi
 
-Di Windows, buka PowerShell pada folder ini lalu jalankan:
+Pastikan folder data/processed/proyek2 di root repo sudah berisi CSV hasil notebook Proyek 2. Buka PowerShell pada folder prototype, lalu jalankan:
 
-```powershell
-python -m pip install -r requirements.txt
-streamlit run app.py
-```
+    npm install
+    npm run dev
 
-Browser akan membuka aplikasi lokal. Pilih **Data dummy POS** untuk demo atau **Unggah CSV** untuk mencoba ekspor transaksi milik sendiri.
+Buka http://127.0.0.1:5173. Vite menyediakan antarmuka dan meneruskan permintaan API ke server lokal Express di port 4174.
 
-## Isi folder
+Untuk membuat versi produksi, jalankan:
 
-- `../pitch-deck/Brewlytics_Pitch_Deck_v3.html`: pitch deck terbaru.
-- `../docs/Brewlytics_Konsep_Startup_Dikembangkan.docx`: dokumen konsep terbaru.
-- `app.py`: aplikasi prototype Streamlit.
-- `data/dummy_pos_transactions.csv`: data sintetis bergaya ekspor POS.
-- `generate_dummy.py`: skrip pembuat ulang data dummy.
+    npm run build
+    npm start
 
-## Struktur data dummy
+## Data yang digunakan
 
-CSV memakai format umum ekspor kasir: **satu baris per item dalam struk**, dengan nomor struk, waktu transaksi, outlet, kasir, SKU, nama produk, kategori, kuantitas, harga satuan, nilai kotor, diskon, penjualan bersih, pajak, total, metode pembayaran, dan label promo. Data ini seluruhnya sintetis untuk demo, bukan catatan transaksi bisnis nyata.
+API membaca file hasil olahan notebook yang sama dengan Proyek 2:
 
-## Unggah CSV sendiri
+- data/processed/proyek2/transactions_clean.csv untuk tanggal, outlet, nilai transaksi, dan nomor struk.
+- data/processed/proyek2/transaction_items_clean.csv untuk menu dan kategori pada setiap struk.
+- data/processed/proyek2/products_clean.csv untuk katalog produk.
 
-Prototype mencoba mengenali beberapa nama kolom umum, misalnya `receipt_number` / `transaction_id`, `date` / `transaction_datetime`, `product_name` / `item`, `quantity` / `qty`, `net_sales` / `total_amount`, serta `outlet` / `branch`. Format yang paling disarankan adalah satu baris per item transaksi. Jangan unggah data pribadi pelanggan.
+Filter tanggal dan outlet memperbarui ringkasan, tren, peringkat menu, dan aturan asosiasi. Nilai penjualan dihitung satu kali per struk. Tabel item tidak mempunyai nilai penjualan aktual per menu, sehingga peringkat menu menunjukkan kemunculan dalam struk, bukan omzet atau laba.
 
-## Batas prototype
+Prototype menampilkan data akademik Proyek 2. Dataset tidak menyediakan ID pelanggan yang konsisten dan tidak membuktikan bahwa promosi menyebabkan perubahan penjualan. Aturan asosiasi memakai minimal lima struk bersama dan perlu ditafsirkan bersama nilai support, confidence, serta lift.
 
-Analisis menu bersama menggunakan nomor struk sebagai keranjang transaksi. Nilai support, confidence, dan lift menggambarkan pola historis, bukan bukti sebab-akibat. Perbandingan label promo bersifat deskriptif dan tidak membuktikan promo menyebabkan perubahan. Analisis laba memerlukan data biaya produk yang belum disediakan.
+## Paket langganan
 
-## Status konsep untuk Proyek 1
+Halaman utama menampilkan Demo / Trial seharga Rp 0, Starter seharga Rp 29 rb/bulan, dan Growth seharga Rp 89 rb/bulan. Harga Starter dan Growth adalah asumsi rancangan konsep. Prototype belum mengaktifkan pembayaran atau pengelolaan langganan.
 
-Brewlytics adalah konsep hipotetis. Tim belum melakukan riset pasar, wawancara pelanggan, uji harga, atau peluncuran. Angka pelanggan, ARPU, dan ARR di deck adalah simulasi, bukan ukuran pasar, hasil penjualan, atau ramalan. Pembagian Anggota A–D adalah placeholder. Fitur kompetitor pada slide dirujuk ke halaman resmi yang ditautkan di deck.
+## Atribusi dataset
+
+Engel, M. M., Lumban Gaol, F., Kurniawan, A., & Budiharto, W. (2025). *Anonymous Transactional Dataset* (Version 1). Mendeley Data. https://doi.org/10.17632/kcgf45y24m.1. Halaman dataset mencantumkan lisensi CC BY 4.0. Pertahankan atribusi saat membagikan data atau hasil olahannya.

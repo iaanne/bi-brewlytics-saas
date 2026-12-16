@@ -1,37 +1,38 @@
-# Brewlytics: Proyek BI dan konsep SaaS
+﻿# Brewlytics: Proyek BI dan konsep SaaS
 
-Repo ini menyatukan bahan Proyek 1 dan Proyek 2: konsep Brewlytics, prototype Streamlit, dataset transaksi, notebook pengolahan data, hasil olahan, dan dashboard Power BI.
+Repo ini menyatukan konsep Brewlytics, prototype SaaS Proyek 1, dataset transaksi, notebook pengolahan data, hasil olahan, dan dashboard Power BI Proyek 2.
 
 ## Struktur
 
-- `project-1/docs/`: dokumen konsep startup.
-- `project-1/pitch-deck/`: pitch deck HTML versi terbaru.
-- `project-1/prototype/`: aplikasi Streamlit dan data dummy sintetis.
-- `data/raw/anonymous_transactional_dataset/`: dataset transaksi dan katalog produk asli yang diberikan untuk Proyek 2.
-- `data/processed/proyek2/`: CSV bersih, laporan kualitas, dan aturan asosiasi untuk Power BI.
-- `project-2/notebooks/`: notebook pembersihan dan Market Basket Analysis.
-- `project-2/dashboard/`: file dashboard Power BI dua halaman.
+- project-1/docs: dokumen konsep startup.
+- project-1/pitch-deck: pitch deck HTML versi terbaru.
+- project-1/prototype: antarmuka React/Vite dan API Node.js/Express.
+- data/raw/anonymous_transactional_dataset: dataset transaksi dan katalog produk sumber.
+- data/processed/proyek2: CSV bersih, laporan kualitas, dan aturan asosiasi.
+- project-2/notebooks: notebook pembersihan dan Market Basket Analysis.
+- project-2/dashboard: dashboard Power BI dua halaman.
 
 ## Proyek 1: menjalankan prototype
 
-Di PowerShell, dari root repo:
+Di PowerShell, buka folder project-1/prototype, lalu jalankan:
 
-```powershell
-cd .\project-1\prototype
-python -m pip install -r requirements.txt
-streamlit run app.py
-```
+    npm install
+    npm run dev
 
-Pilih data dummy POS untuk demonstrasi atau unggah CSV sendiri. Data dummy adalah data sintetis, bukan transaksi bisnis nyata. Dokumen konsep dan pitch deck ada di folder `project-1`.
+Buka http://127.0.0.1:5173. Antarmuka React/Vite berjalan di port 5173. API Express berjalan di port 4174 dan membaca data olahan Proyek 2. Prototype tidak menggunakan data dummy.
+
+Untuk versi produksi, jalankan npm run build lalu npm start dari folder prototype.
+
+Prototype membaca transactions_clean.csv, transaction_items_clean.csv, dan products_clean.csv di data/processed/proyek2. Jika CSV hasil olahan belum ada, jalankan notebook Proyek 2 terlebih dahulu.
 
 ## Proyek 2: notebook dan dashboard
 
-1. Buka `project-2/notebooks/Proses_Pembersihan_Market_Basket_Fixed.ipynb` di Jupyter atau Google Colab dengan repo tersedia di lingkungan kerja.
-2. Notebook mencari CSV sumber di `data/raw/anonymous_transactional_dataset/` dan menulis hasil ke `data/processed/proyek2/`.
-3. Buka `project-2/dashboard/Proyek 2_BI.pbix` menggunakan Power BI Desktop. Jika perlu memperbarui data, pilih kembali CSV dari `data/processed/proyek2/` pada pengaturan sumber data.
+1. Buka notebook Proses_Pembersihan_Market_Basket_Fixed.ipynb dalam project-2/notebooks di Jupyter atau Google Colab.
+2. Notebook membaca data sumber dari data/raw/anonymous_transactional_dataset dan menyimpan hasilnya di data/processed/proyek2.
+3. Buka Proyek 2_BI.pbix di project-2/dashboard menggunakan Power BI Desktop. Jika perlu memperbarui data, pilih kembali CSV dari data/processed/proyek2 pada pengaturan sumber data.
 
-Topik analisis adalah Market Basket Analysis. Support, confidence, dan lift menjelaskan keterkaitan historis; hasilnya adalah kandidat untuk diuji, bukan bukti bahwa bundling menyebabkan penjualan meningkat. Dataset anonim yang disediakan tidak memuat ID pelanggan atau biaya produk yang memadai untuk analisis pelanggan maupun laba.
+Topik analisis adalah Market Basket Analysis. Support, confidence, dan lift menjelaskan keterkaitan historis; hasilnya adalah kandidat untuk diuji, bukan bukti bahwa bundling menyebabkan penjualan meningkat. Dataset tidak menyediakan ID pelanggan yang konsisten atau nilai penjualan aktual tiap menu.
 
-## Catatan data
+## Catatan data dan atribusi
 
-File sumber disalin apa adanya ke `data/raw/`. Nama file keluaran yang ada dipertahankan agar sesuai dengan notebook dan model Power BI. Sumber publik atau tautan asal dataset tidak tercantum dalam folder sumber lokal; tambahkan sitasi asli jika tersedia sebelum pengumpulan.
+File sumber disalin apa adanya ke data/raw/. Hasil olahan mengikuti struktur yang digunakan notebook dan model Power BI. Sumber dataset: Engel, M. M., Lumban Gaol, F., Kurniawan, A., & Budiharto, W. (2025). *Anonymous Transactional Dataset* (Version 1). Mendeley Data. https://doi.org/10.17632/kcgf45y24m.1. Dataset mencakup transaksi POS UMKM makanan dan minuman di Indonesia untuk Januari-September 2025. Halaman dataset mencantumkan lisensi CC BY 4.0. Pertahankan atribusi saat membagikan data atau hasil olahannya.

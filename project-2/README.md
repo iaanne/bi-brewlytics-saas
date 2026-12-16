@@ -1,4 +1,4 @@
-# Proyek 2: Market Basket Analysis
+﻿# Proyek 2: Market Basket Analysis
 
 - Notebook final: `notebooks/Proses_Pembersihan_Market_Basket_Fixed.ipynb`
 - Dashboard: `dashboard/Proyek 2_BI.pbix`
@@ -6,3 +6,9 @@
 - Hasil olahan: `../data/processed/proyek2/`
 
 Notebook sudah disesuaikan agar menemukan data mentah dari struktur repo ini dan menyimpan CSV hasil olahan ke `data/processed/proyek2/`. `mba_rules_dashboard.csv` disiapkan untuk visual aturan asosiasi di Power BI.
+
+
+## Sumber dataset
+
+Sumber dataset: Engel, M. M., Lumban Gaol, F., Kurniawan, A., & Budiharto, W. (2025). *Anonymous Transactional Dataset* (Version 1). Mendeley Data. https://doi.org/10.17632/kcgf45y24m.1. Dataset mencakup transaksi POS UMKM makanan dan minuman di Indonesia untuk Januari-September 2025. Catatan Mendeley Data mencantumkan lisensi CC BY 4.0; pertahankan atribusi ini saat membagikan data atau hasil olahannya.
+
