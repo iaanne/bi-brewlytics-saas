@@ -2,53 +2,117 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
-import { parse } from "csv-parse/sync";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(here, "..", "..", "..");
-const dataRoot = path.join(repoRoot, "data", "processed", "proyek2");
 const app = express();
 const port = Number(process.env.PORT || 4174);
 
-function readCsv(filename) {
-  const file = path.join(dataRoot, filename);
-  if (!fs.existsSync(file)) {
-    throw new Error("File data tidak ditemukan: " + path.relative(repoRoot, file));
+// Reproducible sample data for the Proyek 1 product demo. This is intentionally
+// independent from the real transaction data analyzed in Proyek 2.
+const menu = [
+  { name: "Kopi Susu Gula Aren", category: "Kopi", price: 28000, weight: 28 },
+  { name: "Americano", category: "Kopi", price: 22000, weight: 17 },
+  { name: "Cafe Latte", category: "Kopi", price: 27000, weight: 16 },
+  { name: "Cappuccino", category: "Kopi", price: 27000, weight: 13 },
+  { name: "Matcha Latte", category: "Non-kopi", price: 29000, weight: 11 },
+  { name: "Cokelat", category: "Non-kopi", price: 26000, weight: 8 },
+  { name: "Croissant", category: "Snack", price: 21000, weight: 7 },
+  { name: "Roti Bakar", category: "Snack", price: 19000, weight: 6 },
+  { name: "Donat Cokelat", category: "Snack", price: 14000, weight: 5 },
+  { name: "Air Mineral", category: "Tambahan", price: 8000, weight: 3 },
+];
+const outlets = ["Kedai Senja - Pusat", "Kedai Senja - Utara", "Kedai Senja - Timur"];
+const companions = {
+  "Kopi Susu Gula Aren": [["Roti Bakar", 5], ["Donat Cokelat", 3], ["Croissant", 2]],
+  Americano: [["Croissant", 6], ["Roti Bakar", 2]],
+  "Cafe Latte": [["Croissant", 5], ["Donat Cokelat", 2]],
+  Cappuccino: [["Croissant", 4], ["Roti Bakar", 2]],
+  "Matcha Latte": [["Donat Cokelat", 4], ["Croissant", 2]],
+  Cokelat: [["Roti Bakar", 4], ["Donat Cokelat", 2]],
+  Croissant: [["Americano", 5], ["Cafe Latte", 4]],
+  "Roti Bakar": [["Kopi Susu Gula Aren", 5], ["Cokelat", 2]],
+  "Donat Cokelat": [["Kopi Susu Gula Aren", 4], ["Matcha Latte", 2]],
+  "Air Mineral": [["Kopi Susu Gula Aren", 4], ["Americano", 2]],
+};
+
+let randomState = 20261216;
+function random() {
+  randomState = (1664525 * randomState + 1013904223) % 4294967296;
+  return randomState / 4294967296;
+}
+
+function weightedChoice(options) {
+  const totalWeight = options.reduce((sum, option) => sum + option.weight, 0);
+  let cursor = random() * totalWeight;
+  for (const option of options) {
+    cursor -= option.weight;
+    if (cursor < 0) return option;
   }
-  return parse(fs.readFileSync(file, "utf8"), {
-    bom: true,
-    columns: true,
-    skip_empty_lines: true,
-    trim: true,
-  });
+  return options[options.length - 1];
 }
 
-function numeric(value) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
+function createDemoData() {
+  const transactions = [];
+  const itemRows = [];
+  const paymentMethods = ["QRIS", "Kartu", "Tunai"];
+  const hourChoices = [
+    { hour: 8, weight: 3 }, { hour: 9, weight: 5 }, { hour: 10, weight: 7 },
+    { hour: 11, weight: 8 }, { hour: 12, weight: 10 }, { hour: 13, weight: 9 },
+    { hour: 14, weight: 7 }, { hour: 15, weight: 6 }, { hour: 16, weight: 8 },
+    { hour: 17, weight: 9 }, { hour: 18, weight: 8 }, { hour: 19, weight: 5 },
+  ];
+  let receiptNumber = 1;
+
+  // Six months x three outlets x 30 receipts gives the interface a useful,
+  // stable sample while keeping every displayed figure clearly synthetic.
+  for (let month = 0; month < 6; month += 1) {
+    for (const outlet of outlets) {
+      for (let receiptIndex = 0; receiptIndex < 30; receiptIndex += 1) {
+        const day = 1 + Math.floor(random() * 28);
+        const date = `2026-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const hour = weightedChoice(hourChoices).hour;
+        const minute = String(Math.floor(random() * 60)).padStart(2, "0");
+        const primary = weightedChoice(menu);
+        const basket = [primary];
+        const companionOptions = (companions[primary.name] || []).map(([name, weight]) => ({
+          name,
+          weight,
+          product: menu.find((item) => item.name === name),
+        }));
+
+        if (random() < 0.4 && companionOptions.length) {
+          basket.push(weightedChoice(companionOptions).product);
+        }
+        if (random() < 0.07) {
+          const extra = menu.find((item) => item.category === "Tambahan");
+          if (extra && !basket.includes(extra)) basket.push(extra);
+        }
+
+        const receipt = `DEMO-${String(receiptNumber).padStart(5, "0")}`;
+        const totalAmount = basket.reduce((sum, item) => sum + item.price, 0);
+        transactions.push({
+          receipt,
+          date,
+          time: `${String(hour).padStart(2, "0")}:${minute}`,
+          hour,
+          outlet,
+          netSales: Math.round(totalAmount / 1.11),
+          totalAmount,
+          totalItem: basket.length,
+          paymentMethod: paymentMethods[Math.floor(random() * paymentMethods.length)],
+        });
+        for (const item of basket) {
+          itemRows.push({ receipt, outlet, date, label: item.name, category: item.category });
+        }
+        receiptNumber += 1;
+      }
+    }
+  }
+
+  return { transactions, itemRows, products: menu };
 }
 
-const transactions = readCsv("transactions_clean.csv").map((row) => ({
-  receipt: row.ReceiptNumber,
-  date: row.Date,
-  time: row.Time,
-  hour: numeric(row.Hour),
-  outlet: row.Outlet,
-  netSales: numeric(row.NetSales),
-  totalAmount: numeric(row.TotalAmount),
-  totalItem: numeric(row.TotalItem),
-  paymentMethod: row.PaymentMethod || "Tidak diketahui",
-}));
-
-const itemRows = readCsv("transaction_items_clean.csv").map((row) => ({
-  receipt: row.ReceiptNumber,
-  outlet: row.Outlet,
-  date: row.Date,
-  label: row.ProductLabel,
-  category: row.Category || "Lainnya",
-}));
-
-const products = readCsv("products_clean.csv");
+const { transactions, itemRows, products } = createDemoData();
 const minDate = transactions.reduce((min, row) => (row.date < min ? row.date : min), transactions[0]?.date || "");
 const maxDate = transactions.reduce((max, row) => (row.date > max ? row.date : max), transactions[0]?.date || "");
 const allOutlets = [...new Set(transactions.map((row) => row.outlet))].sort();
@@ -60,8 +124,7 @@ for (const item of itemRows) {
 }
 
 function outletLabel(value) {
-  const match = /^SHOP(\d+)$/i.exec(value || "");
-  return match ? "Outlet " + match[1] : value;
+  return value;
 }
 
 function add(map, key, amount) {
@@ -186,9 +249,8 @@ function analytics(query) {
 
   return {
     meta: {
-      source: "Dataset transaksi POS Proyek 2",
-      attribution: "Engel et al. (2025), Mendeley Data, DOI 10.17632/kcgf45y24m.1, CC BY 4.0",
-      attributionUrl: "https://doi.org/10.17632/kcgf45y24m.1",
+      source: "Data sintetis untuk demo konsep Proyek 1",
+      isSynthetic: true,
       dateStart: minDate,
       dateEnd: maxDate,
       outlets: allOutlets.map((value) => ({ value, label: outletLabel(value) })),
@@ -215,7 +277,7 @@ function analytics(query) {
     topProducts,
     associationRules: associationRules.slice(0, 20),
     paymentMix: [...paymentMap.values()].sort((a, b) => b.transactions - a.transactions),
-    note: "Penjualan dihitung satu kali per struk. Data produk per baris tidak memiliki nilai penjualan aktual per menu; jumlah menu menunjukkan kemunculan dalam struk, bukan unit terjual atau laba.",
+    note: "Seluruh angka dan pola dalam prototype ini adalah data sintetis untuk demonstrasi fitur. Data ini bukan catatan bisnis nyata dan bukan hasil analisis Proyek 2.",
   };
 }
 
@@ -244,5 +306,5 @@ if (fs.existsSync(distPath)) {
 
 app.listen(port, "127.0.0.1", () => {
   console.log("Brewlytics API berjalan di http://127.0.0.1:" + port);
-  console.log("Memuat " + transactions.length.toLocaleString("id-ID") + " struk dan " + itemRows.length.toLocaleString("id-ID") + " baris item dari data Proyek 2.");
+  console.log("Memuat " + transactions.length.toLocaleString("id-ID") + " struk simulasi dan " + itemRows.length.toLocaleString("id-ID") + " item demo untuk Proyek 1.");
 });

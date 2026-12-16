@@ -1,16 +1,17 @@
 ﻿# Brewlytics: Proyek BI dan konsep SaaS
 
-Repo ini menyatukan konsep Brewlytics, prototype SaaS Proyek 1, dataset transaksi, notebook pengolahan data, hasil olahan, dan dashboard Power BI Proyek 2.
+Repo ini menyatukan konsep Brewlytics dan prototype SaaS Proyek 1 dengan dataset, notebook, hasil olahan, serta dashboard analisis Proyek 2. Prototype Proyek 1 memakai data sintetis; Proyek 2 memakai dataset transaksi sumber.
 
 ## Struktur
 
 - project-1/docs: dokumen konsep startup.
 - project-1/pitch-deck: pitch deck HTML versi terbaru.
-- project-1/prototype: antarmuka React/Vite dan API Node.js/Express.
+- project-1/prototype: antarmuka React/Vite dan API Node.js/Express dengan data sintetis.
 - data/raw/anonymous_transactional_dataset: dataset transaksi dan katalog produk sumber.
 - data/processed/proyek2: CSV bersih, laporan kualitas, dan aturan asosiasi.
 - project-2/notebooks: notebook pembersihan dan Market Basket Analysis.
 - project-2/dashboard: dashboard Power BI dua halaman.
+- project-2/streamlit: dashboard Streamlit untuk analisis Proyek 2.
 
 ## Proyek 1: menjalankan prototype
 
@@ -19,11 +20,11 @@ Di PowerShell, buka folder project-1/prototype, lalu jalankan:
     npm install
     npm run dev
 
-Buka http://127.0.0.1:5173. Antarmuka React/Vite berjalan di port 5173. API Express berjalan di port 4174 dan membaca data olahan Proyek 2. Prototype tidak menggunakan data dummy.
+Buka http://127.0.0.1:5173. Antarmuka React/Vite berjalan di port 5173 dan API Express berjalan di port 4174. API membuat data transaksi sintetis yang stabil untuk demo dan tidak membaca CSV Proyek 2.
 
 Untuk versi produksi, jalankan npm run build lalu npm start dari folder prototype.
 
-Prototype membaca transactions_clean.csv, transaction_items_clean.csv, dan products_clean.csv di data/processed/proyek2. Jika CSV hasil olahan belum ada, jalankan notebook Proyek 2 terlebih dahulu.
+Angka penjualan, menu, outlet, tren, dan aturan asosiasi di prototype adalah ilustrasi fitur SaaS. Data tersebut bukan catatan bisnis nyata dan bukan hasil analisis Proyek 2.
 
 ## Proyek 2: notebook dan dashboard
 

@@ -173,18 +173,18 @@ a { color: inherit; text-decoration: none; }
 .hero-scroll-hint span { display: block; width: 22px; height: 1px; background: #98724f; }
 
 .story-section, .platform-section, .features-section, .workflow-section, .pricing-section { position: relative; z-index: 1; }
-.story-section { overflow: hidden; padding: 107px max(24px, calc((100% - 1200px)/2)) 115px; background: linear-gradient(180deg, rgba(35,25,18,.91), #f8f6f1 28%); color: #fdf2e2; }
+.story-section { overflow: hidden; padding: 107px max(24px, calc((100% - 1200px)/2)) 115px; background: #f8f6f1; color: #2b211a; }
 .section-overline { color: #9f7652; font-size: 9px; letter-spacing: .18em; }
 .section-overline span { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; font-size: 8px; }
-.story-section .section-overline { color: #d5a873; }
+.story-section .section-overline { color: #98613d; }
 .story-grid { display: grid; grid-template-columns: 1fr .76fr; gap: 10%; align-items: start; margin-top: 31px; }
 .story-grid h2, .platform-heading h2, .workflow-copy h2, .pricing-heading h2 { margin: 0; font-family: Manrope, sans-serif; font-size: clamp(35px, 4.4vw, 57px); line-height: 1.11; letter-spacing: -.065em; font-weight: 600; }
-.story-grid h2 { max-width: 570px; color: #fff7eb; }
-.story-copy > p { max-width: 480px; margin: 5px 0 26px; color: rgba(255,241,220,.64); font-size: 13px; line-height: 1.85; }
-.problem-list { border-top: 1px solid rgba(255,245,228,.13); }
-.problem-list > div { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(255,245,228,.13); }
-.problem-list span { color: #d7a672; font-size: 9px; font-weight: 700; }
-.problem-list p { margin: 0; color: rgba(255,244,228,.78); font-size: 12px; }
+.story-grid h2 { max-width: 570px; color: #2b211a; }
+.story-copy > p { max-width: 480px; margin: 5px 0 26px; color: #65584c; font-size: 13px; line-height: 1.85; }
+.problem-list { border-top: 1px solid rgba(43,33,26,.15); }
+.problem-list > div { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(43,33,26,.12); }
+.problem-list span { color: #98613d; font-size: 9px; font-weight: 700; }
+.problem-list p { margin: 0; color: #54473b; font-size: 12px; }
 .ribbon-line { position: absolute; right: 0; bottom: -1px; left: 0; height: 68px; overflow: hidden; opacity: .9; }
 .ribbon-line span { position: absolute; right: -6%; bottom: -43px; left: -5%; height: 82px; border-top: 1px solid rgba(191,133,83,.44); border-radius: 50%; transform: rotate(-2deg); }
 .ribbon-line span:nth-child(2) { bottom: -55px; border-color: rgba(209,170,127,.38); transform: rotate(1deg); }

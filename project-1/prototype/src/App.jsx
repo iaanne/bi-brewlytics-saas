@@ -3,14 +3,12 @@ import {
   Activity,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
   CalendarDays,
   Check,
   ChevronDown,
   Coffee,
   CreditCard,
-  Download,
   FileText,
   Filter,
   Gauge,
@@ -41,9 +39,6 @@ const compactCurrency = (value) =>
   }).format(Number(value || 0));
 
 const formatNumber = (value) => new Intl.NumberFormat("id-ID").format(Number(value || 0));
-const formatPercent = (value) =>
-  (Number(value || 0) * 100).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "%";
-
 const monthLabel = (value) => {
   if (!value) return "";
   const date = new Date(value + "-01T00:00:00");
@@ -169,7 +164,7 @@ function DataBadge({ compact = false }) {
   return (
     <span className={"data-badge " + (compact ? "data-badge-compact" : "")}>
       <span className="status-dot" />
-      Data transaksi Proyek 2
+      Data simulasi
     </span>
   );
 }
@@ -224,8 +219,8 @@ function LandingPage({ data, error, onOpenDashboard }) {
             <button className="button button-glass" onClick={() => jumpTo("fitur")}><MousePointer2 size={16} /> Lihat cara kerja</button>
           </div>
           <div className="hero-proof">
-            <span><span className="proof-dot" /> Demo berbasis data transaksi</span>
-            <span>{metadata ? formatNumber(metadata.transactionRows) + " struk" : "Memuat dataset"} dari Proyek 2</span>
+            <span><span className="proof-dot" /> Demo dengan data sintetis</span>
+            <span>{metadata ? formatNumber(metadata.transactionRows) + " struk simulasi" : "Menyiapkan demo"}</span>
           </div>
         </div>
 
@@ -246,7 +241,7 @@ function LandingPage({ data, error, onOpenDashboard }) {
           <div className="floating-data-card card-sales">
             <div className="floating-card-top"><span>Nilai transaksi</span><span className="tiny-icon"><TrendingUp size={14} /></span></div>
             <strong>{metrics ? compactCurrency(metrics.totalSales) : "—"}</strong>
-            <span className="floating-card-caption">Dataset transaksi Proyek 2</span>
+            <span className="floating-card-caption">Angka ilustrasi Brewlytics</span>
           </div>
           <div className="floating-data-card card-orders">
             <div className="mini-bars" aria-hidden="true">
@@ -261,7 +256,7 @@ function LandingPage({ data, error, onOpenDashboard }) {
             <span className="note-icon"><Sparkles size={15} /></span>
             <span>Setiap transaksi<br /><b>punya cerita.</b></span>
           </div>
-          <div className="visual-caption"><span className="visual-caption-line" /> Analisis nyata dari data yang diolah</div>
+          <div className="visual-caption"><span className="visual-caption-line" /> Contoh tampilan dengan data simulasi</div>
           <div className="orbit orbit-one" />
           <div className="orbit orbit-two" />
         </div>
@@ -290,14 +285,14 @@ function LandingPage({ data, error, onOpenDashboard }) {
             <div className="section-overline"><span>02</span> DARI DATA KE KEPUTUSAN</div>
             <h2>Semua insight kedai kopimu,<br /><em>dalam satu alur.</em></h2>
           </div>
-          <p>Brewlytics adalah konsep platform analitik untuk kedai kopi. Prototype ini menampilkan data transaksi yang sudah dibersihkan untuk Proyek 2.</p>
+          <p>Brewlytics adalah konsep platform analitik untuk kedai kopi. Prototype ini memperagakan pengalaman produk dengan data sintetis, terpisah dari hasil analisis Proyek 2.</p>
         </div>
         <div className="platform-preview">
           <div className="preview-frame">
             <div className="preview-topbar">
               <div className="preview-brand"><span className="preview-mark"><Coffee size={13} /></span> brewlytics<span>.</span></div>
               <div className="preview-date"><CalendarDays size={13} /> {data?.filters?.from ? shortDate(data.filters.from) + " - " + shortDate(data.filters.to) : "Memuat dataset"}</div>
-              <span className="preview-live"><i /> Dataset Proyek 2</span>
+              <span className="preview-live"><i /> Data simulasi</span>
             </div>
             <div className="preview-body">
               <div className="preview-sidebar"><span className="preview-sidebar-active"><Gauge size={13} /></span><span><BarChart3 size={13} /></span><span><Package size={13} /></span><span><FileText size={13} /></span></div>
@@ -305,11 +300,11 @@ function LandingPage({ data, error, onOpenDashboard }) {
                 <div className="preview-title"><div><span>RINGKASAN BISNIS</span><strong>Performa kedai kopi</strong></div><span className="preview-outlet"><Store size={12} /> Semua outlet</span></div>
                 <div className="preview-kpis">
                   <div><span>Nilai transaksi</span><strong>{metrics ? compactCurrency(metrics.totalSales) : "—"}</strong><small>Dari seluruh struk</small></div>
-                  <div><span>Jumlah struk</span><strong>{metrics ? formatNumber(metrics.transactionCount) : "—"}</strong><small>Periode dataset</small></div>
+                  <div><span>Jumlah struk</span><strong>{metrics ? formatNumber(metrics.transactionCount) : "—"}</strong><small>Contoh transaksi</small></div>
                   <div><span>Menu unik</span><strong>{metrics ? formatNumber(metrics.uniqueMenus) : "—"}</strong><small>Dari katalog transaksi</small></div>
                 </div>
                 <div className="preview-chart">
-                  <div className="preview-chart-heading"><span>Tren transaksi bulanan</span><span>2025</span></div>
+                  <div className="preview-chart-heading"><span>Tren transaksi bulanan</span><span>{data?.meta.dateStart?.slice(0, 4) || "Demo"}</span></div>
                   <div className="preview-chart-area">
                     <svg viewBox="0 0 680 115" preserveAspectRatio="none" role="img" aria-label="Garis tren transaksi bulanan">
                       <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#d9995a" stopOpacity=".28" /><stop offset="100%" stopColor="#d9995a" stopOpacity="0" /></linearGradient></defs>
@@ -347,7 +342,7 @@ function LandingPage({ data, error, onOpenDashboard }) {
             <div className="feature-icon"><Lightbulb size={18} /></div>
             <span className="feature-number">03 / POLA PEMBELIAN</span>
             <h3>Lihat menu yang berjalan berpasangan.</h3>
-            <p>Gunakan support, confidence, dan lift untuk menyusun ide uji bundling yang terukur.</p>
+            <p>Lihat inspirasi pasangan menu dan susun konsep paket yang bisa dicoba oleh pemilik kedai.</p>
             <span className="feature-watermark">03</span>
           </article>
         </div>
@@ -357,14 +352,14 @@ function LandingPage({ data, error, onOpenDashboard }) {
         <div className="workflow-copy">
           <div className="section-overline"><span>04</span> CARA KERJA</div>
           <h2>Dari struk kasir<br />menjadi <em>langkah berikutnya.</em></h2>
-          <p>Alur demo ini memakai data yang telah dibersihkan di notebook Proyek 2. Nilai transaksi dihitung dari tabel struk, sementara pola menu dihitung dari tabel item per struk.</p>
+          <p>Alur demo ini memakai transaksi sintetis agar fitur produk dapat dicoba tanpa menyamakan angka simulasi dengan temuan penelitian Proyek 2.</p>
         </div>
         <div className="workflow-steps">
-          <div className="workflow-step"><span className="workflow-step-icon"><FileText size={17} /></span><div><small>LANGKAH 01</small><strong>Data transaksi disiapkan</strong><p>Kolom transaksi, produk, waktu, dan outlet dirapikan.</p></div></div>
+          <div className="workflow-step"><span className="workflow-step-icon"><FileText size={17} /></span><div><small>LANGKAH 01</small><strong>Data contoh dibuat</strong><p>Transaksi sintetis mengisi demo outlet, waktu, dan menu.</p></div></div>
           <div className="workflow-connector" />
           <div className="workflow-step"><span className="workflow-step-icon"><BarChart3 size={17} /></span><div><small>LANGKAH 02</small><strong>Ringkasan dihitung</strong><p>Penjualan, tren, dan menu dihitung dari data yang sesuai.</p></div></div>
           <div className="workflow-connector" />
-          <div className="workflow-step"><span className="workflow-step-icon"><Lightbulb size={17} /></span><div><small>LANGKAH 03</small><strong>Insight diuji</strong><p>Temuan historis menjadi kandidat eksperimen, bukan janji hasil.</p></div></div>
+          <div className="workflow-step"><span className="workflow-step-icon"><Lightbulb size={17} /></span><div><small>LANGKAH 03</small><strong>Ide promosi dirancang</strong><p>Contoh insight menunjukkan alur fitur, bukan bukti dampak promosi.</p></div></div>
         </div>
       </section>
 
@@ -378,7 +373,7 @@ function LandingPage({ data, error, onOpenDashboard }) {
           <article className="pricing-card pricing-trial">
             <div className="pricing-plan-row"><span>Demo / Trial</span><span className="plan-status plan-available"><i /> Demo</span></div>
             <div className="pricing-price">Rp 0<span></span></div>
-            <p className="pricing-description">Coba alur dashboard dengan data transaksi Proyek 2 sebelum berlangganan.</p>
+            <p className="pricing-description">Coba alur dashboard dengan data simulasi sebelum berlangganan.</p>
             <ul><li><Check size={14} /> Ringkasan transaksi</li><li><Check size={14} /> Analisis menu dasar</li><li><Check size={14} /> Data demo akademik</li></ul>
             <button className="pricing-button pricing-button-light" onClick={onOpenDashboard}>Buka demo <ArrowRight size={15} /></button>
           </article>
@@ -403,10 +398,10 @@ function LandingPage({ data, error, onOpenDashboard }) {
       <footer className="landing-footer">
         <div><Brand onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} inverse /><p>Brew smarter. Grow better.</p></div>
         <div className="footer-source">
-          <span>Data demo akademik · Januari–September 2025</span>
-          <a href={metadata?.attributionUrl || "https://doi.org/10.17632/kcgf45y24m.1"} target="_blank" rel="noreferrer">Sumber dan atribusi dataset <ArrowUpRight size={13} /></a>
+          <span>Data sintetis · Januari–Juni 2026</span>
+          <span>Angka contoh untuk demo konsep Proyek 1</span>
         </div>
-        <span className="footer-copyright">Konsep SaaS · Proyek 1 &amp; 2</span>
+        <span className="footer-copyright">Konsep SaaS · Proyek 1</span>
       </footer>
     </main>
   );
@@ -428,7 +423,15 @@ function EmptyChart({ label }) {
 
 function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOpenPlans }) {
   const [activeTab, setActiveTab] = useState("overview");
-  const topRule = data?.associationRules?.[0];
+  const bundleIdeas = useMemo(() => {
+    const seen = new Set();
+    return (data?.associationRules || []).filter((rule) => {
+      const key = [rule.antecedent, rule.consequent].sort().join("\u0000");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0, 3);
+  }, [data?.associationRules]);
   const mostBought = data?.topProducts?.[0];
   const peakHour = useMemo(() => {
     return [...(data?.hourly || [])].sort((a, b) => b.transactions - a.transactions)[0];
@@ -439,25 +442,6 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const exportRows = () => {
-    if (!data?.associationRules?.length) return;
-    const columns = ["Menu awal", "Menu pasangan", "Struk bersama", "Support", "Confidence", "Lift"];
-    const body = data.associationRules.map((rule) => [
-      rule.antecedent,
-      rule.consequent,
-      rule.pairReceipts,
-      formatPercent(rule.support),
-      formatPercent(rule.confidence),
-      rule.lift.toFixed(3),
-    ]);
-    const csv = [columns, ...body].map((row) => row.map((cell) => '"' + String(cell).replaceAll('"', '""') + '"').join(",")).join("\n");
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
-    link.download = "brewlytics-association-rules.csv";
-    link.click();
-    URL.revokeObjectURL(link.href);
-  };
-
   return (
     <main className="dashboard-shell">
       <aside className="dashboard-sidebar">
@@ -465,7 +449,7 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
           <Brand onClick={onBack} />
           <button className="workspace-switcher" type="button">
             <span className="workspace-avatar"><Coffee size={16} /></span>
-            <span><strong>Kedai Demo</strong><small>Workspace akademik</small></span>
+            <span><strong>Kedai Senja</strong><small>Workspace demo</small></span>
             <ChevronDown size={15} />
           </button>
           <div className="sidebar-label">WORKSPACE</div>
@@ -494,7 +478,7 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
             <div>
               <div className="dashboard-kicker"><span className="status-dot" /> BUSINESS OVERVIEW</div>
               <h1>Selamat datang di <em>Brewlytics.</em></h1>
-              <p>Ringkasan performa transaksi kedai kopi dari dataset akademik Proyek 2.</p>
+              <p>Ringkasan demo kedai kopi dengan transaksi sintetis Brewlytics.</p>
             </div>
             <div className="date-filter">
               <label><CalendarDays size={15} /><span>Dari</span><input type="date" min={data?.meta.dateStart} max={data?.meta.dateEnd} value={filters.from} onChange={(event) => setFilters((current) => ({ ...current, from: event.target.value, to: current.to < event.target.value ? event.target.value : current.to }))} /></label>
@@ -505,7 +489,7 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
           </section>
 
           {error && <div className="dashboard-error"><span>{error}</span><button onClick={() => window.location.reload()}>Muat ulang</button></div>}
-          <div className="academic-note"><span className="academic-note-icon"><FileText size={16} /></span><span><strong>Prototype akademik</strong> · Menggunakan data transaksi Proyek 2 yang sudah diolah. Nilai dan aturan mengikuti isi dataset, bukan data pelanggan Brewlytics.</span><span className="academic-period">{data?.meta.dateStart || "—"} s.d. {data?.meta.dateEnd || "—"}</span></div>
+          <div className="academic-note"><span className="academic-note-icon"><FileText size={16} /></span><span><strong>Data simulasi</strong> · Seluruh angka dan pola dibuat untuk memperagakan fitur. Ini bukan data pelanggan nyata maupun hasil analisis Proyek 2.</span><span className="academic-period">{data?.meta.dateStart || "—"} s.d. {data?.meta.dateEnd || "—"}</span></div>
 
           <section className="metric-grid">
             <MetricCard icon={CreditCard} label="Nilai transaksi" value={data ? formatCurrency(data.summary.totalSales) : "—"} helper="Jumlah nilai total struk" tint="amber" />
@@ -549,7 +533,7 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
                   return <div className="top-menu-row" key={product.name}><span className="menu-rank">{String(index + 1).padStart(2, "0")}</span><div className="top-menu-name"><strong>{product.name}</strong><small>{product.category}</small><span className="menu-bar"><i style={{ width: (product.receipts / max * 100) + "%" }} /></span></div><span className="menu-receipts">{formatNumber(product.receipts)} <small>struk</small></span></div>;
                 }) : <EmptyChart label={loading ? "Memuat menu..." : "Tidak ada menu pada periode ini"} />}
               </div>
-              <div className="data-limit"><span><Lightbulb size={14} /></span><p>Data tidak menyediakan nilai penjualan aktual per menu. Peringkat ini berdasarkan kemunculan dalam struk, bukan omzet atau laba.</p></div>
+              <div className="data-limit"><span><Lightbulb size={14} /></span><p>Harga menu hanya angka simulasi. Peringkat ini memperagakan cara membandingkan menu, bukan omzet atau laba kedai nyata.</p></div>
             </article>
 
             <article className="panel category-panel">
@@ -566,20 +550,19 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
 
           <section className="panel association-panel" id="baskets">
             <div className="panel-heading association-heading">
-              <div><span className="panel-eyebrow">MARKET BASKET ANALYSIS</span><h2>Menu yang sering dibeli bersama</h2><p>Aturan dihitung ulang sesuai filter outlet dan periode yang dipilih</p></div>
-              <button className="button button-outline button-small" onClick={exportRows} disabled={!data?.associationRules?.length}><Download size={14} /> Ekspor CSV</button>
+              <div><span className="panel-eyebrow">CONTOH FITUR PRODUK</span><h2>Inspirasi paket menu</h2><p>Ide sederhana yang dihasilkan dari data simulasi demo</p></div>
+              <span className="panel-icon-soft"><Sparkles size={16} /></span>
             </div>
-            {topRule && <div className="association-callout"><span className="association-spark"><Sparkles size={16} /></span><div><small>KANDIDAT DENGAN LIFT TERTINGGI</small><strong>{topRule.antecedent} <ArrowRight size={14} /> {topRule.consequent}</strong><span>Muncul bersama dalam {formatNumber(topRule.pairReceipts)} struk · lift {topRule.lift.toFixed(3)}</span></div><span className={"lift-badge " + (topRule.lift > 1 ? "lift-positive" : "")}>{topRule.lift > 1 ? "Lift > 1" : "Lift ≤ 1"}</span></div>}
-            <div className="rules-table-wrap">
-              <table className="rules-table">
-                <thead><tr><th>Menu awal</th><th>Menu pasangan</th><th>Struk bersama</th><th>Support</th><th>Confidence</th><th>Lift</th></tr></thead>
-                <tbody>
-                  {data?.associationRules?.slice(0, 10).map((rule, index) => <tr key={rule.antecedent + rule.consequent}><td><span className="rule-rank">{String(index + 1).padStart(2, "0")}</span>{rule.antecedent}</td><td><span className="rule-arrow"><ArrowRight size={13} /></span>{rule.consequent}</td><td>{formatNumber(rule.pairReceipts)}</td><td>{formatPercent(rule.support)}</td><td>{formatPercent(rule.confidence)}</td><td><span className={"table-lift " + (rule.lift > 1 ? "table-lift-positive" : "")}>{rule.lift.toFixed(3)}</span></td></tr>)}
-                  {!data?.associationRules?.length && <tr><td colSpan="6" className="table-empty">{loading ? "Menghitung pola transaksi..." : "Tidak ada pasangan yang memenuhi minimum 5 struk."}</td></tr>}
-                </tbody>
-              </table>
+            <div className="insight-stack">
+              {bundleIdeas.map((idea, index) => (
+                <div className="insight-item" key={idea.antecedent + idea.consequent}>
+                  <span className={"insight-symbol " + (index % 2 ? "insight-symbol-amber" : "insight-symbol-green")}><Sparkles size={15} /></span>
+                  <div><small>{"IDE BUNDLING SIMULASI 0" + (index + 1)}</small><strong>{idea.antecedent} + {idea.consequent}</strong><p>Contoh pasangan untuk merancang paket promo kedai.</p></div>
+                </div>
+              ))}
+              {!bundleIdeas.length && <div className="table-empty">Menyiapkan contoh ide paket...</div>}
             </div>
-            <div className="association-footnote"><span><Lightbulb size={14} /></span><p>Support menunjukkan proporsi seluruh struk yang memuat pasangan; confidence menunjukkan peluang pasangan muncul bersama menu awal; lift membandingkan kemunculannya dengan frekuensi biasa. Lift tinggi dari sedikit struk perlu dibaca hati-hati. Pola ini belum membuktikan bundling menyebabkan penjualan naik.</p></div>
+            <div className="association-footnote"><span><Lightbulb size={14} /></span><p>Kartu ini memperagakan cara Brewlytics dapat menyajikan inspirasi produk. Ide ini bersifat sintetis; Proyek 2 memuat analisis asosiasi lengkap dari dataset sumber.</p></div>
           </section>
 
           <section className="dashboard-grid lower-grid" id="reports">
@@ -590,19 +573,19 @@ function DashboardPage({ data, error, loading, filters, setFilters, onBack, onOp
               </div>
             </article>
             <article className="panel insight-panel">
-              <div className="panel-heading"><div><span className="panel-eyebrow">CATATAN DATA</span><h2>Insight yang perlu diingat</h2><p>Baca angka bersama batas dataset</p></div><span className="panel-icon-soft"><Lightbulb size={16} /></span></div>
+              <div className="panel-heading"><div><span className="panel-eyebrow">CONTOH PENGGUNAAN</span><h2>Insight untuk dicoba</h2><p>Ilustrasi cara membaca ringkasan demo</p></div><span className="panel-icon-soft"><Lightbulb size={16} /></span></div>
               <div className="insight-stack">
                 <div className="insight-item"><span className="insight-symbol insight-symbol-green"><Package size={15} /></span><div><small>MENU TERATAS</small><strong>{mostBought?.name || "Belum tersedia"}</strong><p>{mostBought ? "Tercatat pada " + formatNumber(mostBought.receipts) + " struk di periode terpilih." : "Menu akan muncul setelah data tersedia."}</p></div></div>
                 <div className="insight-item"><span className="insight-symbol insight-symbol-amber"><CalendarDays size={15} /></span><div><small>JAM DENGAN STRUK TERBANYAK</small><strong>{peakHour ? String(peakHour.hour).padStart(2, "0") + ".00" : "Belum tersedia"}</strong><p>{peakHour ? formatNumber(peakHour.transactions) + " struk tercatat pada jam tersebut." : "Jam transaksi belum tersedia."}</p></div></div>
-                <div className="insight-item"><span className="insight-symbol insight-symbol-lilac"><UsersRound size={15} /></span><div><small>BATAS ANALISIS</small><strong>Analisis per struk</strong><p>Dataset tidak menyediakan ID pelanggan yang konsisten untuk analisis perilaku pelanggan.</p></div></div>
+                <div className="insight-item"><span className="insight-symbol insight-symbol-lilac"><UsersRound size={15} /></span><div><small>CATATAN DEMO</small><strong>Angka bukan hasil nyata</strong><p>Gunakan data pelanggan bisnis hanya setelah aplikasi menerima data yang sah dan sesuai izin.</p></div></div>
               </div>
             </article>
           </section>
 
           <footer className="dashboard-footer">
-            <span>© 2025 Brewlytics · Prototype akademik</span>
-            <span>{data?.meta.transactionRows ? formatNumber(data.meta.transactionRows) + " struk · " + formatNumber(data.meta.itemRows) + " item" : "Menghubungkan dataset..."}</span>
-            <a href={data?.meta.attributionUrl || "https://doi.org/10.17632/kcgf45y24m.1"} target="_blank" rel="noreferrer">Sumber dataset <ArrowUpRight size={13} /></a>
+            <span>© 2026 Brewlytics · Demo Proyek 1</span>
+            <span>{data?.meta.transactionRows ? formatNumber(data.meta.transactionRows) + " struk simulasi · " + formatNumber(data.meta.itemRows) + " item contoh" : "Menyiapkan data demo..."}</span>
+            <span>Data ilustrasi Proyek 1</span>
           </footer>
         </div>
       </section>
